@@ -1,0 +1,297 @@
+import React, { useState } from 'react';
+import { Download, Check, X } from 'lucide-react';
+
+const GymTracker = () => {
+  const [selectedDay, setSelectedDay] = useState(1);
+  const [workoutData, setWorkoutData] = useState({
+    1: { // Día 1 - Glúteo + Femoral + Core
+      exercises: [
+        { name: 'Hip thrust', series: 4, reps: '10-12', weights: ['', '', '', ''], completed: [false, false, false, false] },
+        { name: 'Peso muerto rumano', series: 4, reps: '10', weights: ['', '', '', ''], completed: [false, false, false, false] },
+        { name: 'Sentadilla búlgara', series: 3, reps: '10 c/lado', weights: ['', '', ''], completed: [false, false, false] },
+        { name: 'Patada en polea', series: 3, reps: '12 c/lado', weights: ['', '', ''], completed: [false, false, false] },
+        { name: 'Femoral tumbado', series: 4, reps: '12', weights: ['', '', '', ''], completed: [false, false, false, false] },
+        { name: 'Plancha lateral', series: 3, reps: '30-45seg', weights: ['', '', ''], completed: [false, false, false] },
+        { name: 'Dead bug', series: 3, reps: '12', weights: ['', '', ''], completed: [false, false, false] },
+      ],
+      dates: ['', '', '', '', ''],
+      notes: ''
+    },
+    2: { // Día 2 - Espalda + Hombro + Abs
+      exercises: [
+        { name: 'Jalón abierto', series: 4, reps: '10', weights: ['', '', '', ''], completed: [false, false, false, false] },
+        { name: 'Remo en máquina', series: 4, reps: '10', weights: ['', '', '', ''], completed: [false, false, false, false] },
+        { name: 'Pull over mancuerna', series: 3, reps: '12', weights: ['', '', ''], completed: [false, false, false] },
+        { name: 'Elevaciones posteriores', series: 3, reps: '15', weights: ['', '', ''], completed: [false, false, false] },
+        { name: 'Face pulls', series: 3, reps: '15', weights: ['', '', ''], completed: [false, false, false] },
+        { name: 'Curl bíceps', series: 3, reps: '10', weights: ['', '', ''], completed: [false, false, false] },
+        { name: 'Crunch en polea', series: 3, reps: '15', weights: ['', '', ''], completed: [false, false, false] },
+        { name: 'Plancha frontal', series: 3, reps: '45seg', weights: ['', '', ''], completed: [false, false, false] },
+      ],
+      dates: ['', '', '', '', ''],
+      notes: ''
+    },
+    3: { // Día 3 - Cuádriceps + Abductores + Core
+      exercises: [
+        { name: 'Sentadilla en smith', series: 4, reps: '10', weights: ['', '', '', ''], completed: [false, false, false, false] },
+        { name: 'Prensa (pies altos)', series: 4, reps: '12', weights: ['', '', '', ''], completed: [false, false, false, false] },
+        { name: 'Extensión cuádriceps', series: 4, reps: '12', weights: ['', '', '', ''], completed: [false, false, false, false] },
+        { name: 'Abductores', series: 4, reps: '15', weights: ['', '', '', ''], completed: [false, false, false, false] },
+        { name: 'Zancadas', series: 3, reps: '10 c/lado', weights: ['', '', ''], completed: [false, false, false] },
+        { name: 'Elevación de piernas', series: 3, reps: '12', weights: ['', '', ''], completed: [false, false, false] },
+        { name: 'Russian twist', series: 3, reps: '20', weights: ['', '', ''], completed: [false, false, false] },
+        { name: 'Bicicleta', series: 3, reps: '20', weights: ['', '', ''], completed: [false, false, false] },
+      ],
+      dates: ['', '', '', '', ''],
+      notes: ''
+    },
+    4: { // Día 4 - Hombros + Brazos + Abs
+      exercises: [
+        { name: 'Press militar mancuernas', series: 4, reps: '10', weights: ['', '', '', ''], completed: [false, false, false, false] },
+        { name: 'Elevaciones laterales', series: 4, reps: '12-15', weights: ['', '', '', ''], completed: [false, false, false, false] },
+        { name: 'Elevaciones frontales', series: 3, reps: '12', weights: ['', '', ''], completed: [false, false, false] },
+        { name: 'Press hombro máquina', series: 3, reps: '10', weights: ['', '', ''], completed: [false, false, false] },
+        { name: 'Curl martillo', series: 3, reps: '10', weights: ['', '', ''], completed: [false, false, false] },
+        { name: 'Tríceps polea', series: 3, reps: '12', weights: ['', '', ''], completed: [false, false, false] },
+        { name: 'Plancha con toque hombro', series: 3, reps: '12', weights: ['', '', ''], completed: [false, false, false] },
+        { name: 'Mountain climbers', series: 3, reps: '20', weights: ['', '', ''], completed: [false, false, false] },
+      ],
+      dates: ['', '', '', '', ''],
+      notes: ''
+    },
+    5: { // Día 5 - Pierna Completa + Core
+      exercises: [
+        { name: 'Hip thrust', series: 5, reps: '10', weights: ['', '', '', '', ''], completed: [false, false, false, false, false] },
+        { name: 'Sentadilla sumo', series: 4, reps: '12', weights: ['', '', '', ''], completed: [false, false, false, false] },
+        { name: 'Prensa (pies anchos)', series: 4, reps: '10', weights: ['', '', '', ''], completed: [false, false, false, false] },
+        { name: 'Peso muerto', series: 3, reps: '10', weights: ['', '', ''], completed: [false, false, false] },
+        { name: 'Abductores', series: 4, reps: '20', weights: ['', '', '', ''], completed: [false, false, false, false] },
+        { name: 'Pantorrilla', series: 4, reps: '15', weights: ['', '', '', ''], completed: [false, false, false, false] },
+        { name: 'Plancha lateral', series: 3, reps: '30seg c/lado', weights: ['', '', ''], completed: [false, false, false] },
+      ],
+      dates: ['', '', '', '', ''],
+      notes: ''
+    }
+  });
+
+  const dayNames = {
+    1: 'DÍA 1 - Glúteo + Femoral + Core',
+    2: 'DÍA 2 - Espalda + Hombro + Abs',
+    3: 'DÍA 3 - Cuádriceps + Abductores + Core',
+    4: 'DÍA 4 - Hombros + Brazos + Abs',
+    5: 'DÍA 5 - Pierna Completa + Core'
+  };
+
+  const dayColors = {
+    1: 'bg-pink-100 border-pink-400',
+    2: 'bg-purple-100 border-purple-400',
+    3: 'bg-blue-100 border-blue-400',
+    4: 'bg-orange-100 border-orange-400',
+    5: 'bg-green-100 border-green-400'
+  };
+
+  const updateWeight = (exerciseIdx, seriesIdx, value) => {
+    const newData = { ...workoutData };
+    newData[selectedDay].exercises[exerciseIdx].weights[seriesIdx] = value;
+    setWorkoutData(newData);
+  };
+
+  const toggleCompleted = (exerciseIdx, seriesIdx) => {
+    const newData = { ...workoutData };
+    newData[selectedDay].exercises[exerciseIdx].completed[seriesIdx] = 
+      !newData[selectedDay].exercises[exerciseIdx].completed[seriesIdx];
+    setWorkoutData(newData);
+  };
+
+  const updateDate = (dateIdx, value) => {
+    const newData = { ...workoutData };
+    newData[selectedDay].dates[dateIdx] = value;
+    setWorkoutData(newData);
+  };
+
+  const updateNotes = (value) => {
+    const newData = { ...workoutData };
+    newData[selectedDay].notes = value;
+    setWorkoutData(newData);
+  };
+
+  const exportToCSV = () => {
+    let csv = 'Registro de Entrenamiento - 5 Días\n\n';
+    
+    Object.keys(workoutData).forEach(day => {
+      csv += \n${dayNames[day]}\n;
+      csv += 'Fechas:,' + workoutData[day].dates.join(',') + '\n\n';
+      csv += 'Ejercicio,Series,Reps,';
+      
+      const maxSeries = Math.max(...workoutData[day].exercises.map(e => e.series));
+      for (let i = 0; i < maxSeries; i++) {
+        csv += Serie ${i + 1} Peso,Serie ${i + 1} Completado,;
+      }
+      csv += '\n';
+      
+      workoutData[day].exercises.forEach(exercise => {
+        csv += ${exercise.name},${exercise.series},${exercise.reps},;
+        for (let i = 0; i < exercise.series; i++) {
+          csv += ${exercise.weights[i] || ''},${exercise.completed[i] ? 'Sí' : 'No'},;
+        }
+        csv += '\n';
+      });
+      
+      if (workoutData[day].notes) {
+        csv += \nNotas: ${workoutData[day].notes}\n;
+      }
+    });
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'rutina_gimnasio.csv';
+    link.click();
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 to-purple-50 p-6">
+      <div className="max-w-7xl mx-auto">
+        <div className="bg-white rounded-xl shadow-lg p-6 mb-6">
+          <div className="flex justify-between items-center mb-4">
+            <h1 className="text-3xl font-bold text-gray-800">💪 Mi Rutina de Gimnasio</h1>
+            <button
+              onClick={exportToCSV}
+              className="flex items-center gap-2 bg-gradient-to-r from-pink-500 to-purple-500 text-white px-4 py-2 rounded-lg hover:from-pink-600 hover:to-purple-600 transition"
+            >
+              <Download size={20} />
+              Exportar CSV
+            </button>
+          </div>
+          
+          <div className="flex gap-2 overflow-x-auto pb-4">
+            {[1, 2, 3, 4, 5].map(day => (
+              <button
+                key={day}
+                onClick={() => setSelectedDay(day)}
+                className={`px-4 py-2 rounded-lg font-semibold whitespace-nowrap transition border-2 ${
+                  selectedDay === day 
+                    ? dayColors[day] + ' shadow-md' 
+                    : 'bg-gray-100 border-gray-300 text-gray-600 hover:bg-gray-200'
+                }`}
+              >
+                Día {day}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className={bg-white rounded-xl shadow-lg p-6 border-l-4 ${dayColors[selectedDay].split(' ')[1].replace('border-', 'border-l-')}}>
+          <h2 className="text-2xl font-bold text-gray-800 mb-4">{dayNames[selectedDay]}</h2>
+          
+          <div className="mb-6">
+            <h3 className="text-lg font-semibold text-gray-700 mb-2">📅 Fechas de asistencia:</h3>
+            <div className="grid grid-cols-5 gap-2">
+              {workoutData[selectedDay].dates.map((date, idx) => (
+                <input
+                  key={idx}
+                  type="date"
+                  value={date}
+                  onChange={(e) => updateDate(idx, e.target.value)}
+                  className="border-2 border-gray-300 rounded-lg px-3 py-2 focus:border-pink-500 focus:outline-none"
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="bg-gray-100">
+                  <th className="px-4 py-3 text-left font-semibold text-gray-700">Ejercicio</th>
+                  <th className="px-4 py-3 text-center font-semibold text-gray-700">Series</th>
+                  <th className="px-4 py-3 text-center font-semibold text-gray-700">Reps</th>
+                  <th className="px-4 py-3 text-center font-semibold text-gray-700 col-span-2">Peso & ✓</th>
+                </tr>
+              </thead>
+              <tbody>
+                {workoutData[selectedDay].exercises.map((exercise, exIdx) => (
+                  <tr key={exIdx} className="border-b border-gray-200 hover:bg-gray-50">
+                    <td className="px-4 py-3 font-medium text-gray-800">{exercise.name}</td>
+                    <td className="px-4 py-3 text-center text-gray-600">{exercise.series}</td>
+                    <td className="px-4 py-3 text-center text-gray-600">{exercise.reps}</td>
+                    <td className="px-4 py-3">
+                      <div className="flex flex-wrap gap-2">
+                        {Array.from({ length: exercise.series }).map((_, seriesIdx) => (
+                          <div key={seriesIdx} className="flex items-center gap-1">
+                            <input
+                              type="text"
+                              placeholder={S${seriesIdx + 1}}
+                              value={exercise.weights[seriesIdx]}
+                              onChange={(e) => updateWeight(exIdx, seriesIdx, e.target.value)}
+                              className="w-16 border-2 border-gray-300 rounded px-2 py-1 text-sm focus:border-pink-500 focus:outline-none"
+                            />
+                            <button
+                              onClick={() => toggleCompleted(exIdx, seriesIdx)}
+                              className={`p-1 rounded transition ${
+                                exercise.completed[seriesIdx]
+                                  ? 'bg-green-500 text-white'
+                                  : 'bg-gray-200 text-gray-400 hover:bg-gray-300'
+                              }`}
+                            >
+                              {exercise.completed[seriesIdx] ? <Check size={16} /> : <X size={16} />}
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="mt-6">
+            <h3 className="text-lg font-semibold text-gray-700 mb-2">📝 Notas del día:</h3>
+            <textarea
+              value={workoutData[selectedDay].notes}
+              onChange={(e) => updateNotes(e.target.value)}
+              placeholder="Escribe cómo te sentiste, ajustes que hiciste, etc..."
+              className="w-full border-2 border-gray-300 rounded-lg px-4 py-3 focus:border-pink-500 focus:outline-none resize-none"
+              rows="3"
+            />
+          </div>
+
+          <div className="mt-6 p-4 bg-yellow-50 border-l-4 border-yellow-400 rounded">
+            <p className="text-sm text-gray-700">
+              <strong>💡 Tip:</strong> Registra el peso en libras (lb) o kg según prefieras. 
+              Marca la casilla ✓ cuando completes cada serie. ¡Intenta aumentar el peso cada 2 semanas!
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-6 bg-white rounded-xl shadow-lg p-6">
+          <h3 className="text-xl font-bold text-gray-800 mb-4">🎯 Resumen de tu Plan:</h3>
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="p-4 bg-pink-50 rounded-lg">
+              <h4 className="font-semibold text-pink-700 mb-2">Objetivos Principales:</h4>
+              <ul className="text-sm text-gray-700 space-y-1">
+                <li>✓ Aumentar piernas y glúteos</li>
+                <li>✓ Tonificar hombros (efecto cintura pequeña)</li>
+                <li>✓ Fortalecer espalda para escotes</li>
+                <li>✓ Definir abdomen</li>
+              </ul>
+            </div>
+            <div className="p-4 bg-purple-50 rounded-lg">
+              <h4 className="font-semibold text-purple-700 mb-2">Estructura Semanal:</h4>
+              <ul className="text-sm text-gray-700 space-y-1">
+                <li>• 2 días enfoque glúteo/pierna</li>
+                <li>• 1 día cuádriceps</li>
+                <li>• 1 día hombros completo</li>
+                <li>• 1 día espalda</li>
+                <li>• Core 3-4 veces por semana</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default GymTracker;
